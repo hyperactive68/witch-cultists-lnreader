@@ -1,0 +1,17 @@
+{
+  "name": "witch-cultists-lnreader",
+  "version": "1.1.0",
+  "private": true,
+  "description": "LNReader source plugin for Witch Cultists",
+  "scripts": {
+    "build": "tsc --project tsconfig.json",
+    "typecheck": "tsc --project tsconfig.json --noEmit",
+    "test": "node tests/plugin.test.cjs",
+    "package": "npm run build && powershell -NoProfile -Command \"Compress-Archive -Path README.md,docs,plugins,dist,plugins.json,plugins.min.json,package.json,package-lock.json,tsconfig.json,types,tests,.github -DestinationPath witch-cultists-lnreader.zip -Force\""
+  },
+  "devDependencies": {
+    "@types/node": "^24.8.1",
+    "cheerio": "^1.0.0",
+    "typescript": "^5.7.2"
+  }
+}
