@@ -27,7 +27,7 @@ De live steekproeftest rapporteert uitsluitend URL, markup-lengte en eenvoudige 
 ## Niet getest / beperkingen
 
 - Geen LNReader-app/Android-emulator beschikbaar: installatie, echte UI-weergave, downloaden, vliegtuigmodus/offline lezen, leesvoortgang, illustratie-weergave in-app en updates zijn niet getest.
-- De repository is gepubliceerd als privé op https://github.com/hyperactive68/witch-cultists-lnreader. GitHub-API bevestigt `PRIVATE`; de anonieme raw-manifestcheck retourneert HTTP 404. Er is dus geen werkende installatie-URL zolang de repo privé blijft. Publicatie naar openbare hosting of het openbaar maken van de repo vereist een aparte privacykeuze.
+- De repository is openbaar op https://github.com/hyperactive68/witch-cultists-lnreader. Na publicatie zijn de anonieme raw-manifest- en pluginbuildchecks HTTP 200. De echte LNReader-installatie op Android blijft niet getest.
 - Geen load-/rate-limit test; geen netwerkbescherming omzeild. De plugin maakt één indexrequest voor de volledige lijst en één request per geopend hoofdstuk.
 - De zes EX/IF- en twee Blu-ray-hoofdstukpagina's zijn live opgehaald en gecontroleerd op markup, paragrafen en afwezigheid van `<nav>`; dit is geen inhoudelijke validatie. De bredere collectie van 341 links die `/side-stories` claimt blijft uitgesloten omdat hun individuele `/library/side-content-compilation/<id>`-route onvoldoende gevalideerd is.
 - Geen Android/LNReader-app-installatie is getest; alleen plugin-output en bronpaginaverificatie.

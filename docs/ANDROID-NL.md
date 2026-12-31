@@ -1,20 +1,16 @@
 # Installatie op Android
 
-## Publicatiestatus
+## Installatie
 
-De repository is gepubliceerd als privé op https://github.com/hyperactive68/witch-cultists-lnreader. De permanente repository-URL is bruikbaar voor bevoegde GitHub-gebruikers, maar LNReader kan de private manifest- en JS-bestanden niet anoniem ophalen (de raw-manifest geeft 404 zonder autorisatie). Er is dus nog geen werkende installatie-URL. Om via LNReader te installeren is later een publiek bereikbare manifest-URL nodig; de repo openbaar maken of een andere publieke hosting gebruiken is niet gedaan.
-
-## Installatie (voorwaardelijk)
-
-LNReader haalt repositorymanifest en JavaScript op via een bereikbare URL. De stappen hieronder gelden uitsluitend zodra publieke publicatie is goedgekeurd, voltooid en de uiteindelijke URL is gecontroleerd.
+De repository is openbaar: https://github.com/hyperactive68/witch-cultists-lnreader. De raw-manifest en pluginbuild zijn zonder inloggen bereikbaar (HTTP 200). De installatieprocedure hieronder is niet op een Android-toestel of emulator getest. LNReader haalt repositorymanifest en JavaScript op via deze publieke URL.
 
 ## Teststatus
 
-Er is geen Android-apparaat of emulator gebruikt om installatie of UI te testen. Onderstaande stappen beschrijven de verwachte repository-installatieroute, niet een geverifieerde installatie.
+Er is geen Android-apparaat of emulator gebruikt om installatie of UI te testen. De stappen hieronder zijn de installatiehandleiding; de installatie zelf is niet geverifieerd.
 
-## Voorwaardelijke installatie zodra publiek bereikbaar
+## Installatie
 
-1. Kopieer de HTTPS-URL van die repository (de root moet `plugins.min.json` leveren).
+1. Kopieer `https://github.com/hyperactive68/witch-cultists-lnreader` (de repository-root met `plugins.min.json`).
 2. Open LNReader → **Instellingen → Repositories**.
 3. Voeg de URL toe en vernieuw de bronnen.
 4. Open **Plugins**, zoek **Witch Cultists** en installeer.
@@ -26,4 +22,4 @@ Offline lezen betreft door LNReader gedownloade hoofdstukken. De plugin zelf kan
 
 ## Lokale controle
 
-De pluginbestanden en ZIP-back-up staan in deze projectmap. De huidige private repo-URL kan niet als bron in LNReader worden gebruikt zonder publieke bereikbaarheid. Sideload-/APK-installatie is niet vereist zodra LNReader een publiek bereikbaar manifest kan ophalen.
+De pluginbestanden en ZIP-back-up staan in deze projectmap. Sideload-/APK-installatie is niet vereist.
