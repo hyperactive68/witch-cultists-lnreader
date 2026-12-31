@@ -52,7 +52,7 @@ const plugin = pluginModule.exports.default;
     '/arc/blu-ray/scorpion-tale-prologue', '/arc/blu-ray/scorpion-tale-chapter-1',
   ]);
   assert.notEqual(exNovel.chapters[0].path, bluRayNovel.chapters[0].path);
-  assert.throws(() => plugin.parseNovel('/side-stories'));
+  await assert.rejects(plugin.parseNovel('/side-stories'), /Unknown Witch Cultists series path/);
 
   const result = await plugin.parseChapter('/arc/ex/pride-if-supplementary-info');
   assert.match(result, /<em>Preserved formatting\.<\/em>/);

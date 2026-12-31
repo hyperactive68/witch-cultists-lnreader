@@ -4,14 +4,36 @@ const fetch_1 = require("@libs/fetch");
 const cheerio_1 = require("cheerio");
 const novelStatus_1 = require("@libs/novelStatus");
 const baseUrl = 'https://www.witchcult.cc';
-const chapterHrefPattern = /^\/arc\/arc-\d+\/.+/;
+const chapterHrefPattern = /^\/arc\/(?:arc-\d+|ex|blu-ray)\/[^/?#]+\/?$/;
+const extraNovels = [
+    { path: '/arc/ex', category: 'ex', name: 'Re:Zero EX & IF Stories' },
+    { path: '/arc/blu-ray', category: 'blu-ray', name: 'Re:Zero Blu-ray Extras' },
+];
+const mainNovelName = 'Re:Zero − Starting Life in Another World (Web Novel)';
+const cover = 'https://gospel.witchcult.cc/books/rezero-fan-translation-omnibus/Images/cover.webp';
+const normalized = (value) => value.toLowerCase().replace(/[^a-z0-9]/g, '');
+const supportsSearch = (value) => {
+    const term = normalized(value);
+    return term.includes('rezero') || term.includes('exif') || term.includes('bluray');
+};
+const isAllowedChapterPath = (value) => {
+    try {
+        const parsed = new URL(value, baseUrl);
+        return parsed.origin === baseUrl && chapterHrefPattern.test(parsed.pathname);
+    }
+    catch {
+        return false;
+    }
+};
+const extraNovelItems = extraNovels.map(novel => ({ name: novel.name, path: novel.path, cover }));
+const mainNovelItem = { name: mainNovelName, path: '/arcs', cover };
 class WitchCultistsPlugin {
     constructor() {
         this.id = 'witchCultists';
         this.name = 'Witch Cultists';
         this.icon = 'siteNotAvailable.png';
         this.site = `${baseUrl}/`;
-        this.version = '1.0.0';
+        this.version = '1.1.0';
     }
     async getHtml(path) {
         const response = await (0, fetch_1.fetchApi)(new URL(path, baseUrl).toString());
@@ -29,11 +51,7 @@ class WitchCultistsPlugin {
         const heading = $('h1').filter((_, element) => $(element).text().includes('Re:Zero web novel chapter index')).first();
         if (!heading.length)
             throw new Error('Witch Cultists chapter index was not found; the site layout may have changed.');
-        return [{
-                name: 'Re:Zero − Starting Life in Another World (Web Novel)',
-                path: '/arcs',
-                cover: 'https://gospel.witchcult.cc/books/rezero-fan-translation-omnibus/Images/cover.webp',
-            }];
+        return [mainNovelItem, ...extraNovelItems];
     }
     async popularNovels(pageNo) {
         if (pageNo > 1)
@@ -41,13 +59,49 @@ class WitchCultistsPlugin {
         return this.readMainSeries(await this.getHtml('/arcs'));
     }
     async searchNovels(searchTerm, pageNo) {
-        if (pageNo > 1 || !/rezero|re\s*:\s*zero|re\s*zero/i.test(searchTerm.trim()))
+        if (pageNo > 1 || !supportsSearch(searchTerm))
             return [];
         return this.readMainSeries(await this.getHtml('/arcs'));
     }
     async parseNovel(novelPath) {
-        if (novelPath !== '/arcs')
+        if (novelPath === '/arcs')
+            return this.parseMainNovel(novelPath);
+        const extra = extraNovels.find(novel => novel.path === novelPath);
+        if (!extra)
             throw new Error('Unknown Witch Cultists series path.');
+        return this.parseExtraNovel(extra);
+    }
+    async parseExtraNovel(extra) {
+        const $ = (0, cheerio_1.load)(await this.getHtml(extra.path));
+        const chapters = [];
+        $('a[href]').each((_, anchor) => {
+            const href = $(anchor).attr('href') || '';
+            if (!isAllowedChapterPath(href))
+                return;
+            const path = new URL(href, baseUrl).pathname;
+            if (!path.startsWith(`${extra.path}/`))
+                return;
+            const name = $(anchor).text().replace(/\s+\d+\s*min\s*$/i, '').trim();
+            if (!name || /^start reading/i.test(name))
+                return;
+            if (chapters.some(chapter => chapter.path === path))
+                return;
+            chapters.push({ name, path, chapterNumber: chapters.length, releaseTime: '' });
+        });
+        if (!chapters.length)
+            throw new Error(`No chapters were found on the Witch Cultists ${extra.category} index.`);
+        return {
+            path: extra.path,
+            name: extra.name,
+            author: 'Tappei Nagatsuki',
+            artist: 'Shinichirou Otsuka',
+            cover,
+            status: novelStatus_1.NovelStatus.Ongoing,
+            summary: 'Verified Witch Cultists extras listed in their own index. Chapter listings and reading text are fetched from the source site; chapter text is not stored by this plugin.',
+            chapters,
+        };
+    }
+    async parseMainNovel(novelPath) {
         const $ = (0, cheerio_1.load)(await this.getHtml('/arcs'));
         const heading = $('h1').filter((_, element) => $(element).text().includes('Re:Zero web novel chapter index')).first();
         if (!heading.length)
@@ -79,10 +133,10 @@ class WitchCultistsPlugin {
             throw new Error('No chapters were found on the Witch Cultists index; refusing to return an empty series.');
         return {
             path: novelPath,
-            name: 'Re:Zero − Starting Life in Another World (Web Novel)',
+            name: mainNovelName,
             author: 'Tappei Nagatsuki',
             artist: 'Shinichirou Otsuka',
-            cover: 'https://gospel.witchcult.cc/books/rezero-fan-translation-omnibus/Images/cover.webp',
+            cover,
             status: novelStatus_1.NovelStatus.Ongoing,
             summary: 'The complete English fan-translated Re:Zero web novel chapter index, presented in the reading order published by Witch Cultists. Chapter listings and reading text are fetched from the source site; chapter text is not stored by this plugin.',
             chapters,
@@ -90,7 +144,7 @@ class WitchCultistsPlugin {
     }
     async parseChapter(chapterPath) {
         var _a;
-        if (!chapterHrefPattern.test(chapterPath))
+        if (!isAllowedChapterPath(chapterPath))
             throw new Error('Invalid Witch Cultists chapter path.');
         const $ = (0, cheerio_1.load)(await this.getHtml(chapterPath));
         const candidates = ['article .chapter-content', 'article .chapter-body', 'main article', 'article'];

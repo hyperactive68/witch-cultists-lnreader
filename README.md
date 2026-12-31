@@ -12,8 +12,9 @@ De bron volgt de LNReader-plugininterface (`Plugin.PluginBase`) en gebruikt de r
 
 ## Scope en beperkingen
 
-- Eén hoofdserie; alle chapters en ingebedde side stories verschijnen in de door `/arcs` gepubliceerde volgorde.
-- Arc-nummers komen uit headings en chapter-identiteit uit de canonieke URL, niet uit de zichtbare nummering of titel.
-- Side Stories/IF/EX als aparte boeken zijn nog niet opgenomen; de hoofdserie bevat alleen items die Witch Cultists in de hoofdindex toont.
+- De hoofdserie gebruikt uitsluitend `/arcs` en toont de volledige hoofdindex (797 hoofdstukken bij de laatst bevestigde live-controle), in de gepubliceerde leesvolgorde.
+- De zes EX/IF-verhalen uit `/arc/ex` en twee Blu-ray-extra's uit `/arc/blu-ray` verschijnen als twee aparte boeken. Elk boek leest alleen zijn eigen indexlinks en bewaart de canonieke URL-path als hoofdstuk-ID.
+- `parseChapter` accepteert alleen same-origin hoofdstukpaden onder `/arc/arc-<nummer>/`, `/arc/ex/` of `/arc/blu-ray/`.
+- De genoemde 341 verhalen op `/side-stories` zijn uitgesloten: de individuele `/library/side-content-compilation/<id>`-route is niet voldoende gevalideerd. Er wordt niet beweerd dat deze verhalen beschikbaar zijn.
 - Beschikbaarheid hangt af van Witch Cultists en LNReader netwerktoegang. Geen scraping rate-limit omzeiling, challenge bypass of lokale backend.
 - Deze is privé, maar LNReader zelf kan een private GitHub-repo niet anoniem lezen. Daarvoor is een latere expliciete keuze voor publieke hosting nodig.

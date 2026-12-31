@@ -23,5 +23,15 @@ const plugin = pluginModule.exports.default;
   }
   const samplePath = novel.chapters[1].path;
   const body = await plugin.parseChapter(samplePath);
-  console.log(JSON.stringify({ books: found.length, chapterCount: novel.chapters.length, perArc, first: novel.chapters[0]?.path, middle: novel.chapters[Math.floor(novel.chapters.length / 2)]?.path, last: novel.chapters.at(-1)?.path, samplePath, sampleMarkupLength: body.length, hasNavigation: /<nav\b/i.test(body), distinctPaths: new Set(novel.chapters.map(item => item.path)).size }));
+  const extras = [];
+  let extraChapterResponses = 0;
+  for (const item of found.slice(1)) {
+    const extraNovel = await plugin.parseNovel(item.path);
+    for (const extraChapter of extraNovel.chapters) {
+      const markup = await plugin.parseChapter(extraChapter.path);
+      if (markup.length > 100 && /<p\b/i.test(markup)) extraChapterResponses += 1;
+    }
+    extras.push({ name: item.name, chapterCount: extraNovel.chapters.length, uniquePaths: new Set(extraNovel.chapters.map(chapter => chapter.path)).size });
+  }
+  console.log(JSON.stringify({ books: found.length, chapterCount: novel.chapters.length, perArc, extras, extraChapterResponses, first: novel.chapters[0]?.path, middle: novel.chapters[Math.floor(novel.chapters.length / 2)]?.path, last: novel.chapters.at(-1)?.path, samplePath, sampleMarkupLength: body.length, hasNavigation: /<nav\b/i.test(body), distinctPaths: new Set(novel.chapters.map(item => item.path)).size }));
 })().catch(error => { console.error(error.message); process.exitCode = 1; });

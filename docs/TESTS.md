@@ -13,9 +13,10 @@
 | --- | --- |
 | `npm run build` | Geslaagd; TypeScript output aangemaakt in `dist/plugins/english/witchCultists.js`. |
 | `npm run typecheck` | Geslaagd tegen de meegeleverde interfaceverklaringen. |
-| `npm test` | Geslaagd: metadata, zoektermen, arc-identiteit/volgorde en markup-filtering met synthetische HTML-fixtures, inclusief retitled chapter en nieuw Arc 3 om refresh/stabiele URL-identiteit te simuleren. |
-| Live site metadata | HTTP 200 voor `/arcs` en een hoofdstuk; juiste indexheading; 10 arcs; arc-/hoofdstuklinks gevonden. |
-| `npm run check:plugin -- plugins/english/witchCultists.ts` in de actuele officiële LNReader-pluginrepo | **PASS**: `popularNovels` 1 boek, zoeken 1 resultaat, `parseNovel` 797 hoofdstukken en `parseChapter` 5371 tekens voor de eerste proloogrespons. |
+| `npm test` | Synthetische checks voor hoofdserie-isolatie, afzonderlijke EX/IF- en Blu-ray-indexen, hoofdstuk-ID's/volgorde, zoektermen, chapter markup en URL-validatie. |
+| Live site metadata | HTTP 200 voor `/arcs` en een hoofdstuk; juiste indexheading; 10 arcs; 797 unieke hoofdserie-links. |
+| Live extras (2026-12-31) | De compiled plugin haalde alle 8 extra-story chapter pages op: zes `/arc/ex/...` en twee `/arc/blu-ray/...`. Alle 8 retourneerden markup met meer dan 0 `<p>`-elementen en zonder `<nav>`. Alleen aantallen/markupchecks zijn vastgelegd, geen verhaaltekst; dit valideert niet de 341 vermeldingen op `/side-stories`. |
+| Officiële `npm run check:plugin -- plugins/english/witchCultists.ts` | **PASS**: `popularNovels` 3 boeken, `searchNovels` 3 resultaten, `parseNovel` 797 hoofdseriehoofdstukken, `parseChapter` 5371 tekens voor de proloogrespons. |
 | Officiële `scripts/typecheck-plugins.js -- plugins/english/witchCultists.ts` | Geslaagd (exitcode 0). |
 | Live arc-aantallen | Arc 1–10: `29, 50, 88, 138, 84, 90, 117, 77, 67, 57` (som 797); alle 797 canonieke paden uniek. |
 | Live steekproeven | Eerste, midden- en laatste/representatieve hoofdstukken uit Arc 1, 2, 5 en 10; proloog, interlude en nieuwste zichtbare Arc 10 Chapter 50 opgehaald. Alle teruggegeven responses bevatten markup, geen `<nav>`; enkele hoofdstukken bevatten illustratie-`<img>`-markup. |
@@ -28,6 +29,7 @@ De live steekproeftest rapporteert uitsluitend URL, markup-lengte en eenvoudige 
 - Geen LNReader-app/Android-emulator beschikbaar: installatie, echte UI-weergave, downloaden, vliegtuigmodus/offline lezen, leesvoortgang, illustratie-weergave in-app en updates zijn niet getest.
 - GitHub-repository wordt bewust privé gemaakt. LNReader kan een GitHub-private manifest en raw JS niet anoniem lezen; dus de app-installatie-URL is niet bruikbaar zolang de repository privé blijft. Publiceren naar openbare hosting of de repo openbaar maken zou een aparte privacykeuze vereisen.
 - Geen load-/rate-limit test; geen netwerkbescherming omzeild. De plugin maakt één indexrequest voor de volledige lijst en één request per geopend hoofdstuk.
-- Side Stories/IF/EX als aparte boeken zijn niet geïmplementeerd; alleen hoofdindexitems die onder arcs op `/arcs` staan zijn in de ene hoofdserie opgenomen.
+- De zes EX/IF- en twee Blu-ray-hoofdstukpagina's zijn live opgehaald en gecontroleerd op markup, paragrafen en afwezigheid van `<nav>`; dit is geen inhoudelijke validatie. De bredere collectie van 341 links die `/side-stories` claimt blijft uitgesloten omdat hun individuele `/library/side-content-compilation/<id>`-route onvoldoende gevalideerd is.
+- Geen Android/LNReader-app-installatie is getest; alleen plugin-output en bronpaginaverificatie.
 - Site-scraping blijft afhankelijk van HTML-markup van Witch Cultists. Bij wijziging geeft de plugin een foutmelding in plaats van bewust een lege serie terug te geven.
 - LNReader heeft niet iedere tekstvariant als apart label in de arc-index. De plugin volgt de standaardlinks van de index; aparte vertaal-/AI-labels zijn niet beschikbaar in de gebruikte indexmarkup.
