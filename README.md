@@ -4,7 +4,7 @@ A standalone TypeScript plugin for the English Re:Zero web novel hosted by Witch
 
 ## Installation
 
-The source repository is public on GitHub: https://github.com/hyperactive68/witch-cultists-lnreader. Use the LNReader-compatible manifest URL `https://raw.githubusercontent.com/hyperactive68/witch-cultists-lnreader/plugins/v1.1.0/.dist/plugins.min.json` under **Settings → Repositories**. Android installation has not been tested on a device or emulator.
+The source repository is public on GitHub: https://github.com/hyperactive68/witch-cultists-lnreader. Use the LNReader-compatible manifest URL `https://raw.githubusercontent.com/hyperactive68/witch-cultists-lnreader/plugins/v1.1.1/.dist/plugins.min.json` under **Settings → Repositories**. Android installation has not been tested on a device or emulator.
 
 ## Development and distribution
 

@@ -32,7 +32,7 @@ class WitchCultistsPlugin implements Plugin.PluginBase {
   name = 'Witch Cultists';
   icon = 'siteNotAvailable.png';
   site = `${baseUrl}/`;
-  version = '1.1.0';
+  version = '1.1.1';
 
   private async getHtml(path: string): Promise<string> {
     const response = await fetchApi(new URL(path, baseUrl).toString());

@@ -27,7 +27,7 @@ The live sample test reports only URLs, markup lengths, and simple navigation/im
 ## Not tested and limitations
 
 - No LNReader app or Android emulator was available: installation, actual UI rendering, downloads, airplane-mode/offline reading, reading progress, in-app illustration rendering, and updates have not been tested.
-- The source repository is public. The LNReader-compatible publication branch `plugins/v1.1.0` contains `.dist/plugins.min.json` and `.js/src/plugins/english/witchCultists.js`; the raw URLs must be checked for HTTP 200 after the publication workflow. Actual installation in LNReader on Android remains untested.
+- The source repository is public. The LNReader-compatible publication branch `plugins/v1.1.1` contains `.dist/plugins.min.json` and `.js/src/plugins/english/witchCultists.js`; the raw URLs must be checked for HTTP 200 after the publication workflow. Actual installation in LNReader on Android remains untested.
 - No load/rate-limit testing was performed; no network protections were bypassed. The plugin makes one index request for the full list and one request per opened chapter.
 - The six EX/IF and two Blu-ray chapter pages were fetched live and checked for markup, paragraphs, and absence of `<nav>`; this is not content validation. The broader collection of 341 links claimed by `/side-stories` remains excluded because its individual `/library/side-content-compilation/<id>` route has not been sufficiently validated.
 - No Android/LNReader app installation was tested; only plugin output and source-page behavior were verified.
