@@ -1,20 +1,24 @@
-# Android installation
+# Installatie op Android
 
-## Manifest URL
+## Manifest-URL
 
-The source repository is public: https://github.com/hyperactive68/witch-cultists-lnreader. In LNReader, add this versioned manifest URL: `https://raw.githubusercontent.com/hyperactive68/witch-cultists-lnreader/plugins/v1.1.1/.dist/plugins.min.json`. The publication branch is updated by GitHub Actions after a push to `main`. Installation has not been tested on an Android device or emulator.
+De openbare source-repo staat op https://github.com/hyperactive68/witch-cultists-lnreader. Voeg in LNReader deze versiegebonden manifest-URL toe:
 
-## Steps
+`https://raw.githubusercontent.com/hyperactive68/witch-cultists-lnreader/plugins/v1.1.1/.dist/plugins.min.json`
 
-1. Open LNReader → **Settings → Repositories**.
-2. Add the manifest URL above and refresh the sources.
-3. Open **Plugins**, find **Witch Cultists**, and install it.
-4. Open the source, select Re:Zero, and add the book to your library.
-5. Open a chapter while online and use LNReader's download option to save it for offline reading.
-6. Refresh the plugin repository later to retrieve updates.
+De manifest- en pluginbestanden zijn zonder login bereikbaar. De publicatiebranch wordt door GitHub Actions bijgewerkt na een push naar `main`.
 
-Offline reading works for chapters downloaded by LNReader. The plugin cannot fetch new chapters without a network connection. APK sideloading is not required.
+## Stappen
 
-## Test status
+1. Open LNReader → **Instellingen → Repositories**.
+2. Voeg de manifest-URL hierboven toe en vernieuw de bronnen.
+3. Open **Plugins**, zoek **Witch Cultists** en installeer de plugin.
+4. Open de bron, kies Re:Zero en voeg het boek toe aan je bibliotheek.
+5. Open een hoofdstuk terwijl je online bent en gebruik de downloadoptie om het offline op te slaan.
+6. Vernieuw later de pluginrepository om updates op te halen.
 
-Installation, the UI, downloads, and offline reading have not been tested on an Android device or emulator.
+Offline lezen werkt voor hoofdstukken die LNReader heeft gedownload. Zonder netwerk kan de plugin geen nieuwe hoofdstukken ophalen. APK-sideloading is niet nodig.
+
+## Teststatus
+
+Installatie, de app-weergave, downloaden en offline lezen zijn niet op een Android-toestel of emulator getest.
