@@ -33,7 +33,7 @@ class WitchCultistsPlugin {
         this.name = 'Witch Cultists';
         this.icon = 'siteNotAvailable.png';
         this.site = `${baseUrl}/`;
-        this.version = '1.1.0';
+        this.version = '1.1.1';
     }
     async getHtml(path) {
         const response = await (0, fetch_1.fetchApi)(new URL(path, baseUrl).toString());
