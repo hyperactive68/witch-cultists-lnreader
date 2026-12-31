@@ -1,0 +1,45 @@
+name: Publish LNReader plugin
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'plugins/**'
+      - 'plugins.json'
+      - 'plugins.min.json'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'tsconfig.json'
+      - '.github/workflows/publish-plugins.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test && npm run typecheck && npm run build
+      - name: Publish versioned plugin branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          version=$(node -p "require('./package.json').version")
+          branch=plugins/v$version
+          mkdir -p .dist .js/src/plugins/english
+          cp plugins.json .dist/plugins.json
+          cp plugins.min.json .dist/plugins.min.json
+          cp dist/plugins/english/witchCultists.js .js/src/plugins/english/witchCultists.js
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan "$branch"
+          git add -f .dist .js/src/plugins/english/witchCultists.js
+          git commit -m "chore: publish plugin v$version"
+          git push --force origin "$branch"
