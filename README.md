@@ -4,7 +4,9 @@ Standalone TypeScript-plugin voor de Engelse Re:Zero-webnovel op Witch Cultists.
 
 ## Installatie
 
-De GitHub-repository wordt bewust privé gehouden. LNReader-bronnen gebruiken een onbeveiligde JSON-manifest-URL en downloaden pluginbestanden via HTTP; die client kan geen GitHub-authenticatie voor een privérepository meesturen. Daarom kan deze repository-URL niet rechtstreeks in LNReader worden geïnstalleerd zolang de repo privé is. Om het private-by-default verzoek te respecteren is publicatie naar een publieke host niet geconfigureerd. Als de repo later bewust openbaar wordt gemaakt, voeg je de GitHub-repo-URL toe via **Instellingen → Repositories**; de app leest `plugins.min.json` uit de repository-root.
+De repository is gepubliceerd op GitHub als privé: https://github.com/hyperactive68/witch-cultists-lnreader. De broncode en bestanden zijn daar beschikbaar voor geautoriseerde GitHub-gebruikers. LNReader kan een private GitHub-repository niet anoniem ophalen; de manifest-URL is daarom niet bruikbaar in LNReader zolang de repository privé blijft. De repository-URL is permanent, maar dit is nog geen werkende installatie-URL.
+
+Om de plugin in LNReader te installeren is later een publiek bereikbare manifest-URL nodig. Dat vereist een aparte keuze om de repository openbaar te maken of een andere publieke hostingroute te gebruiken; dat is nu niet gedaan. De Android-stappen hieronder zijn dus voorwaardelijk en niet op een toestel gevalideerd.
 
 ## Ontwikkeling en distributie
 
@@ -17,4 +19,4 @@ De bron volgt de LNReader-plugininterface (`Plugin.PluginBase`) en gebruikt de r
 - `parseChapter` accepteert alleen same-origin hoofdstukpaden onder `/arc/arc-<nummer>/`, `/arc/ex/` of `/arc/blu-ray/`.
 - De genoemde 341 verhalen op `/side-stories` zijn uitgesloten: de individuele `/library/side-content-compilation/<id>`-route is niet voldoende gevalideerd. Er wordt niet beweerd dat deze verhalen beschikbaar zijn.
 - Beschikbaarheid hangt af van Witch Cultists en LNReader netwerktoegang. Geen scraping rate-limit omzeiling, challenge bypass of lokale backend.
-- Deze is privé, maar LNReader zelf kan een private GitHub-repo niet anoniem lezen. Daarvoor is een latere expliciete keuze voor publieke hosting nodig.
+- De GitHub-repository is privé en permanent bereikbaar voor bevoegde leden; anonieme LNReader-installatie via de manifest-URL is daardoor niet mogelijk zolang de repo privé blijft.
